@@ -191,3 +191,127 @@ a.insert(-1,'x')
 a.reverse()     
 # → ['a','x','m','a','r','s','g','o','r']  len=9
 ----------------------------------------------------------------------------------------
+#Ejercicio 1.10 — Asignación a secciones
+a = [1,2,3,4,5]
+a[2:4] = [6,7,8,9]  
+# → [1,2,6,7,8,9,5]
+
+a[1:-3] = [3,4]     
+# → [1,3,4,8,9,5]
+
+a[1:-1] = []        
+# → [1,5]
+
+# Equivalencias correctas:
+# append (agregar al final)
+a[len(a):] = [x]
+
+# insert (insertar en posición i)
+a[i:i] = [x]
+
+# pop (eliminar elemento en posición i)
+a[i:i+1] = []
+-------------------------------------------------------------------------------------------
+#Ejercicio 1.11 — reverse() vs [::-1]
+a = [4, 5, 6]
+b = a[::-1]  # crea NUEVA lista, a no cambia → b=[6,5,4]
+a.reverse()  # modifica a IN-PLACE, retorna None → a=[6,5,4]
+---------------------------------------------------------------------------------------------
+#Ejercicio 1.12 — lista mutable como argumento
+def f(a):
+    a.append(1)
+
+a = [2]; b = a; f(a)
+print(b)  # → [2, 1]  porque f modifica el objeto compartido
+-----------------------------------------------------------------------------------------
+#Ejercicio 1.13 — copia plana con a[:]
+a = [1, 2, 3]
+b = a      # misma referencia
+c = a[:]   # copia independiente
+a[0] = 4
+# a=[4,2,3]  b=[4,2,3]  c=[1,2,3]  ← c no cambia
+
+def f_copia(a):
+    copia = a[:]
+    copia.append(1)
+    return copia  # a original sin modificar
+----------------------------------------------------------------------------------------------
+#Ejercicio 1.14 — shallow copy falla con listas anidadas
+import copy
+a = [1, [2, 3]]
+b = a[:]          # shallow: la sublista se comparte
+a[1][1] = 4
+print(b)          # → [1, [2, 4]]  ← b también cambió
+
+b = copy.deepcopy(a)  # deep copy: totalmente independiente
+a[1][1] = 99
+print(b)              # → [1, [2, 4]]  ← b NO cambia
+---------------------------------------------------------------------------------------------
+# Ejercicio 1.15 — range
+# b/c) range(6) es un objeto de tipo range, no una lista
+type(range(6))   # → range
+
+# d) Operaciones
+list(range(6))    # → [0,1,2,3,4,5]
+len(range(6))     # → 6
+list(range(0,6))  # → [0,1,2,3,4,5]
+list(range(6,6))  # → []  (vacío cuando inicio == fin)
+
+# e) Conjetura y verificación
+list(range(15,6,-3))  # → [15, 12, 9]  len = 3
+
+# f) Índices, secciones y longitudes en rangos
+list(range(7))           # → [0,1,2,3,4,5,6]
+range(7)[4]              # → 4
+range(7)[1:5:2]          # → range(1, 5, 2)
+list(range(7)[1:5:2])    # → [1, 3]
+len(range(7))            # → 7
+len(range(7)[1:5:2])     # → 2
+
+
+# --------------------------------------------------
+#Ejercicio 1.16 — Operador in
+
+'a' in 'mi papa'       # → True
+'b' in 'mi programa'   # → False
+''  in 'mi programa'   # → True
+'a' in ''              # → False
+''  in ''              # → True
+' ' in ''              # → False
+
+1 in [1,2,3,5,6]       # → True
+1 in [[1,2,3], 3]      # → False  (no está como elemento directo)
+1 in range(5)          # → True
+
+# Nota:
+# En strings → busca subcadenas
+# En listas → busca elementos exactos
+--------------------------------------------------------------------------
+#Ejercicio 1.17
+[1,2] + [3,4]   # → [1,2,3,4]
+(1,2) + (3,4)   # → (1,2,3,4)
+# [1,2] + (3,4) # → TypeError (distintos tipos)
+--------------------------------------------------------------------------
+#Ejercicio 1.18 — isinstance
+def es_numero(x):
+    return isinstance(x, (int, float))
+
+es_numero(1)       # → True
+es_numero(1.2)     # → True
+es_numero('hi')    # → False
+es_numero(False)   # → True (bool hereda de int)
+
+def es_secuencia(x):
+    return isinstance(x, (str, tuple, list, range))
+------------------------------------------------------------------------
+#Ejercicio 1.19 — Conversión entre tipos
+a = [1,2,3]
+str(a)    # → '[1, 2, 3]'
+tuple(a)  # → (1, 2, 3)
+list(a)   # → [1, 2, 3]
+
+a = 'Ana Luisa'
+tuple(a)  # → ('A','n','a',' ','L','u','i','s','a')
+list(a)   # → ['A','n','a',' ','L','u','i','s','a']
+
+str(list(a)) == a  # → False
